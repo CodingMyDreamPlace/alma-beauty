@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alma Beauty - Vista Gerencial</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <div>
+                    <h1>Alma Beauty — Analytics Dashboard</h1>
+                    <p class="subtitle">Estrategia de medición · Neo Consulting</p>
+                </div>
+                <div class="date-selector">
+                    <select id="dateRange">
+                        <option value="abril-marzo">Abril 2025 vs. Marzo 2025</option>
+                        <option value="marzo-febrero">Marzo 2025 vs. Febrero 2025</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="dashboard-nav">
+            <button class="nav-tab active" data-view="gerencial">Vista gerencial</button>
+            <button class="nav-tab" data-view="operativa" onclick="window.location.href='vista-operativa.html'">Vista operativa</button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <!-- Resumen Ejecutivo -->
+            <section class="section">
+                <h2 class="section-title">SALUD DEL NEGOCIO · RESUMEN EJECUTIVO</h2>
+                
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">Revenue total</div>
+                        <div class="metric-value">S/ 48,320</div>
+                        <div class="metric-change positive">
+                            <span class="arrow">▲</span> 18% vs mes anterior
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-label">Tasa de conversión</div>
+                        <div class="metric-value">3.2%</div>
+                        <div class="metric-change positive">
+                            <span class="arrow">▲</span> 0.4pp vs mes anterior
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-label">Valor promedio pedido (AOV)</div>
+                        <div class="metric-value">S/ 87.40</div>
+                        <div class="metric-change positive">
+                            <span class="arrow">▲</span> 9% vs mes anterior
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-label">ROAS campañas</div>
+                        <div class="metric-value">3.8x</div>
+                        <div class="metric-change positive">
+                            <span class="arrow">▲</span> 0.6x vs mes anterior
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-label">Sesiones totales</div>
+                        <div class="metric-value">17,280</div>
+                        <div class="metric-change positive">
+                            <span class="arrow">▲</span> 12% vs mes anterior
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-label">Transacciones</div>
+                        <div class="metric-value">553</div>
+                        <div class="metric-change positive">
+                            <span class="arrow">▲</span> 19% vs mes anterior
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-label">Tasa de recompra</div>
+                        <div class="metric-value">28%</div>
+                        <div class="metric-change stable">
+                            → Estable
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-label">Abandono de carrito</div>
+                        <div class="metric-value">67%</div>
+                        <div class="metric-change negative">
+                            <span class="arrow">▼</span> alerta: media -6.5%
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Canales de Tráfico -->
+            <section class="section">
+                <h2 class="section-title">CANALES DE TRÁFICO · CONVERSIÓN POR FUENTE</h2>
+                
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3 class="chart-title">Sesiones y conversión por canal</h3>
+                        <div class="channel-list">
+                            <div class="channel-item">
+                                <div class="channel-info">
+                                    <span class="channel-name">Orgánico</span>
+                                    <div class="channel-bar">
+                                        <div class="bar-fill organic" style="width: 58%"></div>
+                                    </div>
+                                </div>
+                                <div class="channel-stats">
+                                    <span class="sessions">4,820</span>
+                                    <span class="conversion">4.1%</span>
+                                </div>
+                            </div>
+
+                            <div class="channel-item">
+                                <div class="channel-info">
+                                    <span class="channel-name">Instagram</span>
+                                    <div class="channel-bar">
+                                        <div class="bar-fill instagram" style="width: 45%"></div>
+                                    </div>
+                                </div>
+                                <div class="channel-stats">
+                                    <span class="sessions">3,640</span>
+                                    <span class="conversion">2.8%</span>
+                                </div>
+                            </div>
+
+                            <div class="channel-item">
+                                <div class="channel-info">
+                                    <span class="channel-name">Email</span>
+                                    <div class="channel-bar">
+                                        <div class="bar-fill email" style="width: 35%"></div>
+                                    </div>
+                                </div>
+                                <div class="channel-stats">
+                                    <span class="sessions">2,790</span>
+                                    <span class="conversion">5.3%</span>
+                                </div>
+                            </div>
+
+                            <div class="channel-item">
+                                <div class="channel-info">
+                                    <span class="channel-name">Google Ads</span>
+                                    <div class="channel-bar">
+                                        <div class="bar-fill googleads" style="width: 30%"></div>
+                                    </div>
+                                </div>
+                                <div class="channel-stats">
+                                    <span class="sessions">2,350</span>
+                                    <span class="conversion">3.6%</span>
+                                </div>
+                            </div>
+
+                            <div class="channel-item">
+                                <div class="channel-info">
+                                    <span class="channel-name">TikTok</span>
+                                    <div class="channel-bar">
+                                        <div class="bar-fill tiktok" style="width: 24%"></div>
+                                    </div>
+                                </div>
+                                <div class="channel-stats">
+                                    <span class="sessions">1,860</span>
+                                    <span class="conversion">1.9%</span>
+                                </div>
+                            </div>
+
+                            <div class="channel-item">
+                                <div class="channel-info">
+                                    <span class="channel-name">Directo</span>
+                                    <div class="channel-bar">
+                                        <div class="bar-fill direct" style="width: 20%"></div>
+                                    </div>
+                                </div>
+                                <div class="channel-stats">
+                                    <span class="sessions">1,620</span>
+                                    <span class="conversion">4.8%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3 class="chart-title">Revenue por categoría</h3>
+                        <canvas id="revenueChart"></canvas>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: #667eea"></span>
+                                <span>Faciales — 44%</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: #10b981"></span>
+                                <span>Capilares — 22%</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: #f59e0b"></span>
+                                <span>Corporales — 17%</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: #3b82f6"></span>
+                                <span>Make-up — 11%</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: #8b5cf6"></span>
+                                <span>Fragancias — 6%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

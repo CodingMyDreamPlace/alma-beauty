@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alma Beauty - Vista Operativa</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <div>
+                    <h1>Alma Beauty — Analytics Dashboard</h1>
+                    <p class="subtitle">Estrategia de medición · Neo Consulting</p>
+                </div>
+                <div class="date-selector">
+                    <select id="dateRange">
+                        <option value="abril-marzo">Abril 2025 vs. Marzo 2025</option>
+                        <option value="marzo-febrero">Marzo 2025 vs. Febrero 2025</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="dashboard-nav">
+            <button class="nav-tab" data-view="gerencial" onclick="window.location.href='vista-gerencial.html'">Vista gerencial</button>
+            <button class="nav-tab active" data-view="operativa">Vista operativa</button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <!-- Funnel de Conversión -->
+            <section class="section">
+                <h2 class="section-title">FUNNEL DE CONVERSIÓN · PUNTOS DE FUGA</h2>
+                
+                <div class="funnel-info">
+                    <p><strong>Pasos del funnel — Abril 2025</strong> (sesiones: 17,260)</p>
+                </div>
+
+                <div class="funnel-container">
+                    <div class="funnel-step">
+                        <div class="funnel-bar session">
+                            <span class="funnel-label">Sesión</span>
+                            <span class="funnel-value">17,260</span>
+                            <span class="funnel-percent">100%</span>
+                        </div>
+                    </div>
+
+                    <div class="funnel-step">
+                        <div class="funnel-bar product-view">
+                            <span class="funnel-label">Vista producto</span>
+                            <span class="funnel-value">10,010</span>
+                            <span class="funnel-percent">58%</span>
+                        </div>
+                    </div>
+
+                    <div class="funnel-step">
+                        <div class="funnel-bar add-cart">
+                            <span class="funnel-label">Add to cart</span>
+                            <span class="funnel-value">3,802</span>
+                            <span class="funnel-percent">22%</span>
+                        </div>
+                    </div>
+
+                    <div class="funnel-step">
+                        <div class="funnel-bar checkout">
+                            <span class="funnel-label">Checkout</span>
+                            <span class="funnel-value">2,244</span>
+                            <span class="funnel-percent">13%</span>
+                        </div>
+                    </div>
+
+                    <div class="funnel-step">
+                        <div class="funnel-bar purchase">
+                            <span class="funnel-label">Compra</span>
+                            <span class="funnel-value">553</span>
+                            <span class="funnel-percent">3.2%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="funnel-insight">
+                    <span class="alert-icon">⚠</span>
+                    <p><strong>Mayor punto de fuga:</strong> Add to cart → Checkout (caída del 41%). Revisar fricción en carrito y métodos de pago disponibles.</p>
+                </div>
+            </section>
+
+            <!-- Conversión por Dispositivo -->
+            <section class="section">
+                <h2 class="section-title">CONVERSIÓN POR DISPOSITIVO · BRECHA MOBILE/DESKTOP</h2>
+                
+                <div class="device-grid">
+                    <div class="device-card">
+                        <div class="device-name">Mobile</div>
+                        <div class="device-value">1.9%</div>
+                        <div class="device-sessions">11,200 sesiones · 65.3%</div>
+                    </div>
+
+                    <div class="device-card">
+                        <div class="device-name">Desktop</div>
+                        <div class="device-value">5.4%</div>
+                        <div class="device-sessions">4,840 sesiones · 28%</div>
+                    </div>
+
+                    <div class="device-card">
+                        <div class="device-name">Tablet</div>
+                        <div class="device-value">4.1%</div>
+                        <div class="device-sessions">1,240 sesiones · 6.5%</div>
+                    </div>
+                </div>
+
+                <div class="device-insight">
+                    <p>📱 La CVR mobile (1.9%) es 2.8x menor que desktop (5.4%). Priorizar optimizar UX y checkout mobile.</p>
+                </div>
+            </section>
+
+            <!-- Top Productos -->
+            <section class="section">
+                <h2 class="section-title">TOP PRODUCTOS · VISTA DE COMPORTAMIENTO</h2>
+                
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3 class="chart-title">Productos con más visitas vs. conversión a compra</h3>
+                        <p class="chart-subtitle">● Visitas (% del total) ■ CVR productos</p>
+                        
+                        <div class="product-list">
+                            <div class="product-item">
+                                <div class="product-name">Sérum Ácido Hialurónico 60ml</div>
+                                <div class="product-bars">
+                                    <div class="product-bar-wrapper">
+                                        <div class="product-bar-views">
+                                            <div class="bar-fill-views" style="width: 92%"></div>
+                                        </div>
+                                        <div class="product-bar-cvr">
+                                            <div class="bar-fill-cvr" style="width: 69%"></div>
+                                        </div>
+                                    </div>
+                                    <span class="product-cvr">6.8%</span>
+                                </div>
+                            </div>
+
+                            <div class="product-item">
+                                <div class="product-name">Combo Purificante hidratación</div>
+                                <div class="product-bars">
+                                    <div class="product-bar-wrapper">
+                                        <div class="product-bar-views">
+                                            <div class="bar-fill-views" style="width: 85%"></div>
+                                        </div>
+                                        <div class="product-bar-cvr">
+                                            <div class="bar-fill-cvr" style="width: 82%"></div>
+                                        </div>
+                                    </div>
+                                    <span class="product-cvr">8.1%</span>
+                                </div>
+                            </div>
+
+                            <div class="product-item">
+                                <div class="product-name">Crema rostro antiedad</div>
+                                <div class="product-bars">
+                                    <div class="product-bar-wrapper">
+                                        <div class="product-bar-views">
+                                            <div class="bar-fill-views" style="width: 62%"></div>
+                                        </div>
+                                        <div class="product-bar-cvr">
+                                            <div class="bar-fill-cvr" style="width: 28%"></div>
+                                        </div>
+                                    </div>
+                                    <span class="product-cvr warning">2.9%</span>
+                                </div>
+                            </div>
+
+                            <div class="product-item">
+                                <div class="product-name">Agua micelar ácido hialurónico</div>
+                                <div class="product-bars">
+                                    <div class="product-bar-wrapper">
+                                        <div class="product-bar-views">
+                                            <div class="bar-fill-views" style="width: 55%"></div>
+                                        </div>
+                                        <div class="product-bar-cvr">
+                                            <div class="bar-fill-cvr" style="width: 58%"></div>
+                                        </div>
+                                    </div>
+                                    <span class="product-cvr">5.7%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-note">
+                            <span class="down-arrow">↓</span>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3 class="chart-title">Búsquedas internas más frecuentes</h3>
+                        
+                        <div class="search-list">
+                            <div class="search-item">
+                                <span class="search-term">protector solar</span>
+                                <div class="search-bar">
+                                    <div class="bar-fill-search" style="width: 95%"></div>
+                                </div>
+                                <span class="search-count">342</span>
+                            </div>
+
+                            <div class="search-item">
+                                <span class="search-term">vitamina C</span>
+                                <div class="search-bar">
+                                    <div class="bar-fill-search" style="width: 78%"></div>
+                                </div>
+                                <span class="search-count">280</span>
+                            </div>
+
+                            <div class="search-item">
+                                <span class="search-term">retinol</span>
+                                <div class="search-bar">
+                                    <div class="bar-fill-search" style="width: 65%"></div>
+                                </div>
+                                <span class="search-count">226</span>
+                            </div>
+
+                            <div class="search-item">
+                                <span class="search-term">rutina piel grasa</span>
+                                <div class="search-bar">
+                                    <div class="bar-fill-search" style="width: 54%"></div>
+                                </div>
+                                <span class="search-count">192</span>
+                            </div>
+
+                            <div class="search-item">
+                                <span class="search-term">niacinamida</span>
+                                <div class="search-bar">
+                                    <div class="bar-fill-search" style="width: 48%"></div>
+                                </div>
+                                <span class="search-count">166</span>
+                            </div>
+                        </div>
+
+                        <div class="search-insight">
+                            <span class="info-icon">💡</span>
+                            <p>"protector solar" con 342 búsquedas sin resultado. Crear oportunidad para categoría destacada de "navegación".</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
