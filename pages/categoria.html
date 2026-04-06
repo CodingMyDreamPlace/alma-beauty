@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Productos — Alma Beauty</title>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-54DS937N');</script>
+  <!-- End Google Tag Manager -->
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-54DS937N"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <nav>
+    <a class="nav-logo" href="../index.html">Alma <span>Beauty</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Inicio</a></li>
+      <li><a href="categoria.html">Productos</a></li>
+    </ul>
+    <div class="nav-right">
+      <form class="search-bar" id="search-form">
+        <input type="text" id="search-input" placeholder="Buscar productos…" />
+        <button type="submit">🔍</button>
+      </form>
+      <a class="cart-icon" href="carrito.html">🛒 <span class="cart-count">0</span></a>
+    </div>
+  </nav>
+
+  <div class="categories-bar" id="cat-bar"></div>
+
+  <div class="section-header">
+    <h2 id="cat-title">Todos los productos</h2>
+    <span id="cat-count"></span>
+  </div>
+
+  <div class="products-grid" id="products-grid"></div>
+
+  <footer>
+    <div><h4>Alma Beauty</h4></div>
+    <div><h4>Productos</h4><ul><li><a href="#">Faciales</a></li><li><a href="#">Capilares</a></li></ul></div>
+    <div><h4>Ayuda</h4><ul><li><a href="#">Contacto</a></li></ul></div>
+    <div><h4>Síguenos</h4><ul><li><a href="#">Instagram</a></li></ul></div>
+  </footer>
+
+  <script src="../js/datalayer.js"></script>
+  <script>
+    const PRODUCTS = [
+      { sku: 'AB001', name: 'Sérum Ácido Hialurónico', category: 'Faciales', price: 89.90, badge: 'Nuevo' },
+      { sku: 'AB002', name: 'Crema Vitamina C & Niacinamida', category: 'Faciales', price: 74.90 },
+      { sku: 'AB003', name: 'Mascarilla de Maca Andina', category: 'Faciales', price: 52.00, badge: 'Top' },
+      { sku: 'AB004', name: 'Champú Reparador con Quinua', category: 'Capilares', price: 45.00 },
+      { sku: 'AB005', name: 'Base de Cobertura Natural', category: 'Make-up', price: 68.00 },
+      { sku: 'AB006', name: 'Crema Corporal Reductora', category: 'Corporales', price: 61.50, badge: 'Nuevo' },
+    ];
+    const cats = ['Todos', ...new Set(PRODUCTS.map(p => p.category))];
+    const params = new URLSearchParams(location.search);
+    let activeCat = params.get('cat') || 'Todos';
+
+    // Render pills
+    document.getElementById('cat-bar').innerHTML = cats.map(c => `
+      <a class="cat-pill ${c === activeCat ? 'active' : ''}" href="categoria.html?cat=${c === 'Todos' ? '' : c}">${c}</a>
+    `).join('');
+
+    function renderProducts() {
+      const filtered = activeCat === 'Todos' ? PRODUCTS : PRODUCTS.filter(p => p.category === activeCat);
+      document.getElementById('cat-title').textContent = activeCat === 'Todos' ? 'Todos los productos' : activeCat;
+      document.getElementById('cat-count').textContent = filtered.length + ' productos';
+      document.getElementById('products-grid').innerHTML = filtered.map(p => `
+        <div class="product-card">
+          ${p.badge ? `<span class="badge-new">${p.badge}</span>` : ''}
+          <a href="producto.html?sku=${p.sku}" style="text-decoration:none;color:inherit">
+            <div class="product-image-wrap">
+              <div class="product-image-placeholder">🧴</div>
+            </div>
+            <div class="product-info">
+              <div class="product-category">${p.category}</div>
+              <div class="product-name">${p.name}</div>
+              <div class="product-price">Precio: <strong>S/ ${p.price.toFixed(2)}</strong></div>
+            </div>
+          </a>
+          <div class="product-actions">
+            <button class="btn-cart" onclick="addToCart(${JSON.stringify(p).replace(/"/g,'&quot;')})">Agregar al carrito</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    renderProducts();
+  </script>
+</body>
+</html>

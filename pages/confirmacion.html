@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedido confirmado — Alma Beauty</title>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-54DS937N');</script>
+  <!-- End Google Tag Manager -->
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-54DS937N"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <nav>
+    <a class="nav-logo" href="../index.html">Alma <span>Beauty</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Inicio</a></li>
+      <li><a href="categoria.html">Productos</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="cart-icon" href="carrito.html">🛒 <span class="cart-count">0</span></a>
+    </div>
+  </nav>
+
+  <div class="confirmation-page">
+    <div class="confirmation-icon">✓</div>
+    <h1>¡Pedido confirmado!</h1>
+    <p>Gracias por tu compra en Alma Beauty.</p>
+    <p>Recibirás un correo con los detalles de tu pedido.</p>
+
+    <div class="order-box">
+      <h3>Detalles del pedido</h3>
+      <div class="order-detail-row">
+        <span>N° de pedido</span>
+        <span id="conf-order-id">—</span>
+      </div>
+      <div class="order-detail-row">
+        <span>Productos</span>
+        <span id="conf-items" style="text-align:right;max-width:60%">—</span>
+      </div>
+      <div class="order-detail-row">
+        <span>Tiempo de entrega</span>
+        <span>1–3 días hábiles</span>
+      </div>
+      <div class="order-detail-row">
+        <span><strong>Total pagado</strong></span>
+        <span id="conf-total"><strong>—</strong></span>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="categoria.html" class="btn-primary">Seguir comprando</a>
+      <a href="../index.html" class="btn-outline">Ir al inicio</a>
+    </div>
+  </div>
+
+  <footer>
+    <div><h4>Alma Beauty</h4></div>
+    <div><h4>Productos</h4><ul><li><a href="categoria.html">Ver todos</a></li></ul></div>
+    <div><h4>Ayuda</h4><ul><li><a href="#">Contacto</a></li></ul></div>
+    <div><h4>Síguenos</h4><ul><li><a href="#">Instagram</a></li></ul></div>
+  </footer>
+
+  <script src="../js/datalayer.js"></script>
+  <script>
+    // ➡ EVENTO 5: purchase — se dispara aquí en la página de confirmación
+    // URL para el activador GTM: /confirmacion.html
+    document.addEventListener('DOMContentLoaded', () => {
+      renderConfirmation();
+    });
+  </script>
+</body>
+</html>

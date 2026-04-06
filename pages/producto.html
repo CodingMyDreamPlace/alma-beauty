@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Producto — Alma Beauty</title>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-54DS937N');</script>
+  <!-- End Google Tag Manager -->
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-54DS937N"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <nav>
+    <a class="nav-logo" href="../index.html">Alma <span>Beauty</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Inicio</a></li>
+      <li><a href="categoria.html">Productos</a></li>
+    </ul>
+    <div class="nav-right">
+      <form class="search-bar" id="search-form">
+        <input type="text" id="search-input" placeholder="Buscar productos…" />
+        <button type="submit">🔍</button>
+      </form>
+      <a class="cart-icon" href="carrito.html">🛒 <span class="cart-count">0</span></a>
+    </div>
+  </nav>
+
+  <div id="product-detail-container"></div>
+
+  <footer>
+    <div><h4>Alma Beauty</h4></div>
+    <div><h4>Productos</h4><ul><li><a href="categoria.html">Ver todos</a></li></ul></div>
+    <div><h4>Ayuda</h4><ul><li><a href="#">Contacto</a></li></ul></div>
+    <div><h4>Síguenos</h4><ul><li><a href="#">Instagram</a></li></ul></div>
+  </footer>
+
+  <script src="../js/datalayer.js"></script>
+  <script>
+    const PRODUCTS = [
+      { sku: 'AB001', name: 'Sérum Ácido Hialurónico', category: 'Faciales', price: 89.90,
+        description: 'Fórmula de alta concentración con ácido hialurónico de triple peso molecular. Hidrata, rellena y mejora la textura de la piel desde la primera aplicación. Ideal para pieles deshidratadas y con primeros signos de envejecimiento.' },
+      { sku: 'AB002', name: 'Crema Vitamina C & Niacinamida', category: 'Faciales', price: 74.90,
+        description: 'Dúo de activos que ilumina, unifica el tono y minimiza poros. La Vitamina C estabilizada protege contra el daño oxidativo mientras la Niacinamida al 10% regula la producción de sebo.' },
+      { sku: 'AB003', name: 'Mascarilla de Maca Andina', category: 'Faciales', price: 52.00,
+        description: 'Mascarilla revitalizante con extracto de maca andina peruana. Rica en aminoácidos y minerales que nutren y energizan la piel apagada. Uso 2 veces por semana para resultados óptimos.' },
+      { sku: 'AB004', name: 'Champú Reparador con Quinua', category: 'Capilares', price: 45.00,
+        description: 'Champú sin sulfatos formulado con proteínas de quinua andina. Repara, fortalece y aporta brillo al cabello dañado o con puntas abiertas. Apto para cabello teñido.' },
+      { sku: 'AB005', name: 'Base de Cobertura Natural', category: 'Make-up', price: 68.00,
+        description: 'Base de maquillaje con SPF 20 y cobertura media-alta buildable. Acabado natural y luminoso que se adapta a todos los tipos de piel. 12 tonos pensados para pieles latinas.' },
+      { sku: 'AB006', name: 'Crema Corporal Reductora', category: 'Corporales', price: 61.50,
+        description: 'Crema reductora y reafirmante con cafeína, té verde y extracto de ají amarillo peruano. Activa la circulación, reduce la apariencia de celulitis y mejora la firmeza en 4 semanas.' },
+    ];
+
+    const params = new URLSearchParams(location.search);
+    const sku = params.get('sku') || 'AB001';
+    const product = PRODUCTS.find(p => p.sku === sku) || PRODUCTS[0];
+
+    let qty = 1;
+
+    document.getElementById('product-detail-container').innerHTML = `
+      <div class="product-detail">
+        <div class="detail-image" style="font-size:10rem;opacity:0.2;color:var(--deep);font-family:'Cormorant Garamond',serif;font-style:italic">
+          ✦
+        </div>
+        <div class="detail-content">
+          <div class="breadcrumb">
+            <a href="../index.html">Inicio</a> › <a href="categoria.html">Productos</a> › <a href="categoria.html?cat=${product.category}">${product.category}</a> › ${product.name}
+          </div>
+          <div class="detail-category">${product.category}</div>
+          <h1 class="detail-name">${product.name}</h1>
+          <div class="detail-price">S/ ${product.price.toFixed(2)} <span>incl. IGV</span></div>
+          <div class="detail-description">${product.description}</div>
+          <div class="qty-wrap">
+            <span class="qty-label">Cantidad</span>
+            <div class="qty-control">
+              <button onclick="changeQty(-1)">−</button>
+              <span id="qty-display">1</span>
+              <button onclick="changeQty(1)">+</button>
+            </div>
+          </div>
+          <div class="detail-buttons">
+            <button class="btn-primary" onclick="handleAddToCart()">Agregar al carrito</button>
+            <a href="carrito.html" class="btn-outline">Ver carrito</a>
+          </div>
+          <div style="margin-top:1.5rem;font-size:0.78rem;color:var(--muted);">
+            ✓ Envío gratis en pedidos mayores a S/ 100 &nbsp;|&nbsp; ✓ Pagos: Visa, Mastercard, Yape, Plin
+          </div>
+        </div>
+      </div>
+    `;
+
+    function changeQty(delta) {
+      qty = Math.max(1, qty + delta);
+      document.getElementById('qty-display').textContent = qty;
+    }
+
+    function handleAddToCart() {
+      addToCart(product, qty);
+    }
+
+    // ➡ EVENTO 1: view_item — se dispara al cargar la página de producto
+    document.addEventListener('DOMContentLoaded', () => {
+      pushViewItem(product);
+    });
+  </script>
+</body>
+</html>

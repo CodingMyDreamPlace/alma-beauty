@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrito — Alma Beauty</title>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-54DS937N');</script>
+  <!-- End Google Tag Manager -->
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-54DS937N"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <nav>
+    <a class="nav-logo" href="../index.html">Alma <span>Beauty</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Inicio</a></li>
+      <li><a href="categoria.html">Productos</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="cart-icon" href="carrito.html">🛒 <span class="cart-count">0</span></a>
+    </div>
+  </nav>
+
+  <div class="cart-page">
+    <h1>Tu carrito</h1>
+
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Precio</th>
+          <th>Cantidad</th>
+          <th>Subtotal</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="cart-items"></tbody>
+    </table>
+
+    <div class="cart-summary">
+      <div class="cart-summary-box">
+        <h3>Resumen del pedido</h3>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">S/ 0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Envío</span>
+          <span>Calculado en checkout</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total estimado</span>
+          <span id="cart-total">S/ 0.00</span>
+        </div>
+        <!-- ➡ EVENTO 3: begin_checkout -->
+        <a href="checkout.html" class="btn-primary" onclick="pushBeginCheckout()">
+          Proceder al pago
+        </a>
+        <div style="margin-top:1rem;text-align:center">
+          <a href="categoria.html" style="color:var(--muted);font-size:0.78rem;text-decoration:none;">← Seguir comprando</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div><h4>Alma Beauty</h4></div>
+    <div><h4>Productos</h4><ul><li><a href="categoria.html">Ver todos</a></li></ul></div>
+    <div><h4>Ayuda</h4><ul><li><a href="#">Contacto</a></li></ul></div>
+    <div><h4>Síguenos</h4><ul><li><a href="#">Instagram</a></li></ul></div>
+  </footer>
+
+  <script src="../js/datalayer.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCart();
+    });
+  </script>
+</body>
+</html>

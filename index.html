@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alma Beauty — Cosmética consciente</title>
+
+  <!-- =============================================
+    PASO 2: SNIPPET GTM — Reemplaza GTM-XXXXXXX
+    Coloca esto en el <head>, lo más arriba posible
+  ============================================== -->
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-54DS937N');</script>
+  <!-- End Google Tag Manager -->
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- =============================================
+    PASO 2: SNIPPET GTM — Body tag (justo después de <body>)
+  ============================================== -->
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-54DS937N"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="index.html">Alma <span>Beauty</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="pages/categoria.html">Productos</a></li>
+      <li><a href="pages/producto.html?sku=AB001">Destacados</a></li>
+    </ul>
+    <div class="nav-right">
+      <form class="search-bar" id="search-form">
+        <input type="text" id="search-input" placeholder="Buscar productos…" />
+        <button type="submit">🔍</button>
+      </form>
+      <a class="cart-icon" href="pages/carrito.html">
+        🛒 <span class="cart-count">0</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-tag">✦ Nueva colección 2025</p>
+      <h1>Tu piel merece<br/><em>lo auténtico</em></h1>
+      <p>Cosmética de alta performance formulada con ingredientes peruanos. Ciencia y naturaleza en perfecta armonía.</p>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <a href="pages/categoria.html" class="btn-primary">Ver productos</a>
+        <a href="pages/producto.html?sku=AB003" class="btn-outline">Más vendido</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <span class="hero-image-placeholder">✦</span>
+    </div>
+  </section>
+
+  <!-- CATEGORÍAS -->
+  <div class="categories-bar">
+    <a class="cat-pill active" href="pages/categoria.html">Todos</a>
+    <a class="cat-pill" href="pages/categoria.html?cat=Faciales">Faciales</a>
+    <a class="cat-pill" href="pages/categoria.html?cat=Capilares">Capilares</a>
+    <a class="cat-pill" href="pages/categoria.html?cat=Make-up">Make-up</a>
+    <a class="cat-pill" href="pages/categoria.html?cat=Corporales">Corporales</a>
+  </div>
+
+  <!-- PRODUCTOS DESTACADOS -->
+  <div class="section-header">
+    <h2>Más vendidos</h2>
+    <span>6 productos</span>
+  </div>
+
+  <div class="products-grid" id="home-products"></div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <h4>Alma Beauty</h4>
+      <p style="font-size:0.78rem;line-height:1.7;">Cosmética consciente hecha en Perú para pieles latinas.</p>
+    </div>
+    <div>
+      <h4>Productos</h4>
+      <ul>
+        <li><a href="#">Faciales</a></li>
+        <li><a href="#">Capilares</a></li>
+        <li><a href="#">Make-up</a></li>
+        <li><a href="#">Corporales</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Ayuda</h4>
+      <ul>
+        <li><a href="#">Envíos y devoluciones</a></li>
+        <li><a href="#">Preguntas frecuentes</a></li>
+        <li><a href="#">Contacto</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Síguenos</h4>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">TikTok</a></li>
+        <li><a href="#">Facebook</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/datalayer.js"></script>
+  <script>
+    // Catálogo de productos
+    const PRODUCTS = [
+      { sku: 'AB001', name: 'Sérum Ácido Hialurónico', category: 'Faciales', price: 89.90, badge: 'Nuevo' },
+      { sku: 'AB002', name: 'Crema Vitamina C & Niacinamida', category: 'Faciales', price: 74.90 },
+      { sku: 'AB003', name: 'Mascarilla de Maca Andina', category: 'Faciales', price: 52.00, badge: 'Top' },
+      { sku: 'AB004', name: 'Champú Reparador con Quinua', category: 'Capilares', price: 45.00 },
+      { sku: 'AB005', name: 'Base de Cobertura Natural', category: 'Make-up', price: 68.00 },
+      { sku: 'AB006', name: 'Crema Corporal Reductora', category: 'Corporales', price: 61.50, badge: 'Nuevo' },
+    ];
+
+    window.PRODUCTS = PRODUCTS; // global para otras páginas
+
+    // Renderizar productos en home
+    const grid = document.getElementById('home-products');
+    grid.innerHTML = PRODUCTS.map(p => `
+      <div class="product-card">
+        ${p.badge ? `<span class="badge-new">${p.badge}</span>` : ''}
+        <a href="pages/producto.html?sku=${p.sku}" style="text-decoration:none;color:inherit">
+          <div class="product-image-wrap">
+            <div class="product-image-placeholder">🧴</div>
+          </div>
+          <div class="product-info">
+            <div class="product-category">${p.category}</div>
+            <div class="product-name">${p.name}</div>
+            <div class="product-price">Precio: <strong>S/ ${p.price.toFixed(2)}</strong></div>
+          </div>
+        </a>
+        <div class="product-actions">
+          <button class="btn-cart" onclick="addToCart(${JSON.stringify(p).replace(/"/g, '&quot;')})">
+            Agregar al carrito
+          </button>
+        </div>
+      </div>
+    `).join('');
+
+    // page_view se dispara automáticamente con la etiqueta GA4 Configuration en GTM
+    // Puedes ver en DevTools → Console los eventos del dataLayer
+    console.log('%cAlma Beauty — GTM DataLayer listo', 'color:#c97b63;font-size:13px;font-weight:bold');
+    console.log('dataLayer:', window.dataLayer);
+  </script>
+</body>
+</html>
